@@ -1,0 +1,171 @@
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #8959fa;
+}
+
+section {
+  padding: 40px 0;
+}
+
+hr {
+  margin: 30px 0;
+}
+
+body {
+  background-image: url("im/718790-new-dark-purple-backgrounds-1920x1080-for-htc.jpg");
+  background-size: cover;
+}
+
+.custom-btn {
+  background-color: #46f15d;
+  color: #000;
+  border: none;
+  padding: 2px 5px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.custom-btn:hover {
+  background-color: #f3f161;
+}
+
+
+.resumebox {
+  background-color: rgb(167, 167, 243);
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgb(214, 175, 245);
+}
+
+
+.carousel-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.5s ease-in-out;
+  overflow-x: hidden;
+}
+
+.carousel-image {
+  width: 120px;
+  height: 80px;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: all 0.5s ease-in-out;
+}
+
+.carousel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.carousel-image.active {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+
+.email-image {
+  max-width: 20px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.at-symbol {
+  width: 16px;
+  height: auto;
+  vertical-align: middle;
+}
+
+.main-image img {
+  width: 500px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+
+@keyframes slideFadeRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-slide-right {
+  animation: slideFadeRight 0.4s ease-in-out;
+  animation-fill-mode: forwards;
+}
+
+.contact-box {
+  padding: 20px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-image {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.contact-info {
+  flex: 1 1 300px;
+}
+
+.contact-info ol {
+  padding-left: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .carousel-image {
+    width: 100px;
+    height: 60px;
+  }
+
+  .carousel-image.active {
+    max-width: 300px;
+  }
+
+  .contact-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-info ol {
+    padding-left: 0;
+  }
+
+  .email-image,
+  .at-symbol {
+    max-width: 20px;
+  }
+}

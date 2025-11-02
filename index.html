@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="icon/icons8-resume-100.png">
+  <title>Resume - Nontakorn Subin</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <img src="im/resume.png" alt="Bootstrap" width="30" height="24">
+    <a class="navbar-brand" href="#">My Resume</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#employment">Employment History</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header class="container text-center" style="margin-top: 100px; color: #ffffff;">
+  <img src="im/download.jpg" alt="Profile Picture" class="profile-pic">
+  <h1 class="mt-3">Nontakorn Subin</h1>
+  <p><em>Computer Engineering and Artificial Intelligence</em></p>
+    <p>คณะวิศวกรรมศาสตร์และเทคโนโลยี
+        <div class="institution-box text-center">
+  <a href="http://pim.ac.th" target="_blank" class="custom-btn">สถาบันการจัดการปัญญาภิวัฒน์</a>
+</div>
+</header>
+
+<hr>
+
+<!-- About Me -->
+<section id="about" class="container">
+    <div class = "resumebox">
+  <h2>เกี่ยวกับตัวฉัน (About Me)</h2>
+  <p>ผมเป็นนักศึกษาปีที่ 2 ที่มีความสนใจด้านการพัฒนาเว็บไซต์ การเขียนโปรแกรม และการออกแบบระบบอัจฉริยะ โดยเน้นการเรียนรู้ผ่านการลงมือทำจริง</p>
+  </div>
+</section>
+
+
+<!-- ผลงานของฉัน -->
+<section id="portfolio" class="container">
+  <div class="resumebox">
+    <h2>ผลงานของฉัน (Portfolio)</h2>
+    <div class="carousel-wrapper">
+      <div class="carousel-image" id="left" onclick="shiftLeft()">
+        <img src="im/32c6d473-dbfb-4f91-8e43-fbbced2fd8c7.jpg" alt="Left">
+      </div>
+      <div class="carousel-image active" id="center">
+        <img src="im/79f15895-4ffb-473f-be83-31f52499a43e.jpg" alt="Center" id="mainDisplay">
+      </div>
+      <div class="carousel-image" id="right" onclick="shiftRight()">
+        <img src="im/dd076f2c-1822-47d5-af5f-06b7220ddde5.jpg" alt="Right">
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let images = [
+  "im/32c6d473-dbfb-4f91-8e43-fbbced2fd8c7.jpg",
+  "im/79f15895-4ffb-473f-be83-31f52499a43e.jpg",
+  "im/dd076f2c-1822-47d5-af5f-06b7220ddde5.jpg"
+];
+let index = 1;
+
+function updateImages() {
+  const center = document.getElementById("center").querySelector("img");
+  const left = document.getElementById("left").querySelector("img");
+  const right = document.getElementById("right").querySelector("img");
+
+
+  center.classList.remove("fade-slide-right");
+
+
+  left.src = images[(index - 1 + images.length) % images.length];
+  right.src = images[(index + 1) % images.length];
+
+  setTimeout(() => {
+    center.src = images[index];
+    center.classList.add("fade-slide-right");
+  }, 50);
+}
+
+function shiftLeft() {
+  index = (index - 1 + images.length) % images.length;
+  updateImages();
+}
+
+function shiftRight() {
+  index = (index + 1) % images.length;
+  updateImages();
+}
+
+document.addEventListener("DOMContentLoaded", updateImages);
+</script>
+
+
+<!-- Education -->
+<section id="education" class="container">
+<div class = "resumebox">
+  <h2>การศึกษา (Education)</h2>
+  <ul>
+    <li>ปริญญาตรี: วิศวกรรมคอมพิวเตอร์และปัญญาประดิษฐ์ - สถาบันการจัดการปัญญาภิวัฒน์</li>
+    <li>มัธยมปลาย: ศิลป์ภาษาภาษาญี่ปุ่น โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม</li>
+  </ul>
+</div>
+</section>
+
+<!-- Employment History -->
+<section id="employment" class="container">
+<div class = "resumebox">
+  <h2>ประวัติการทำงาน (Employment History)</h2>
+  <ul>
+    <li>CP ALL public Co.Ltd. (7-eleven) - (2568)</li>
+        <ul>
+        <li>แคชเชียร์บริการลูกค้า</li>
+        <li>ลูเเลความเรียบร่้อยของสินค้าภายในร้าน</li>
+        </ul>
+  </ul>
+</div>  
+</section>
+
+<!-- Skills -->
+<section id="skills" class="container">
+    <div class = "resumebox">
+  <h2>Skills</h2>
+  <ul><h4>technical skill</h4>
+  <ul>
+        <li>HTML, CSS, JavaScript, Java, Python</li>
+        <li>SQL & Database/li>
+        <li>Git & GitHub</li>
+  </ul>
+  <h4>soft skill</h4>
+  <ul>
+    <li>Multilingual Communication </li>
+    <li>problem-solving and decision-making</li>
+    <li>Fast learner with leadership and teamwork</li>
+  </ul>
+  </ul>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="container" style="color: #000000;">
+  <div class="resumebox contact-box">
+    <h2>ช่องทางติดต่อกลับ</h2>
+    <div class="contact-row">
+      <div class="contact-info">
+        <ol>
+          <li>อีเมล: nontakornsubin4456<img src="im/pngegg.png" alt="" class="at-symbol">gmail.com</li>
+          <li>เบอร์โทรศัพท์: 091-701-1547</li>
+          <li>ที่อยู่: ซอย 2 ถนนแจ้งวัฒนะ ตำบลบางตลาด อำเภอปากเกร็ด จังหวัดนนทบุรี</li>
+          <li>GitHub: <a href="https://github.com/Nontakornsubin" target="_blank">ลิงก์นี้</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
